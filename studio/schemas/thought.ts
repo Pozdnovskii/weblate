@@ -210,10 +210,16 @@ export const thought = defineType({
       title: `title.${DEFAULT_LOCALE}`,
       media: "mainImage",
       date: "date",
+      order: "order",
     },
-    prepare: ({ title, media, date }) => ({
+    prepare: ({ title, media, date, order }) => ({
       title: title ?? "Untitled",
-      subtitle: date ? new Date(date).toLocaleDateString("en-GB") : undefined,
+      subtitle: [
+        order != null ? `#${order}` : null,
+        date ? new Date(date).toLocaleDateString("en-GB") : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
       media,
     }),
   },
