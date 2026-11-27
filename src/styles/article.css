@@ -1,5 +1,5 @@
 .prose {
-  @apply mb-36 max-w-prose;
+  @apply mb-36 max-w-prose text-lg;
 
   #main {
     padding-top: 6rem;
@@ -92,7 +92,7 @@
 }
 
 .thought-faq {
-  @apply mt-16;
+  @apply mt-16 text-lg;
 
   & > h2 {
     @apply mb-6 text-[clamp(1.5rem,1.125rem+1.875svw,1.875rem)];
