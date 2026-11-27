@@ -91,6 +91,11 @@
   }
 }
 
+/* The Sanity Pioneers disclosure: required by the program terms, kept quiet. */
+.prose > .thought-disclosure {
+  @apply mt-16 mb-0 text-sm leading-relaxed text-neutral-400;
+}
+
 .thought-faq {
   @apply mt-16 text-lg;
 

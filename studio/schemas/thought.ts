@@ -88,6 +88,16 @@ export const thought = defineType({
     }),
 
     defineField({
+      name: "sanityDisclosure",
+      title: "Sanity disclosure",
+      description:
+        "Adds a short line at the end: Ivan is a Sanity Pioneer and may receive benefits from Sanity. Required by the program terms for posts about Sanity published after joining.",
+      type: "boolean",
+      group: "meta",
+      initialValue: false,
+    }),
+
+    defineField({
       name: "faq",
       title: "FAQ",
       type: "array",

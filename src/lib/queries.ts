@@ -53,6 +53,8 @@ export type Thought = ThoughtCard & {
   updatedAt: string | null;
   body: ThoughtBodyBlock[] | null;
   faq: FaqItem[] | null;
+  /** Show the Sanity Pioneers disclosure line at the end. */
+  sanityDisclosure: boolean;
 };
 
 export type ThoughtPath = {
@@ -99,7 +101,8 @@ export const THOUGHT_QUERY = defineQuery(`
       "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },
       "ru": ru[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }
     },
-    faq
+    faq,
+    sanityDisclosure
   }
 `);
 
@@ -243,6 +246,7 @@ export async function getThought(
         question: req(pick(item.question, lang), "faq.question"),
         answer: req(pick(item.answer, lang), "faq.answer"),
       })) ?? null,
+    sanityDisclosure: row.sanityDisclosure ?? false,
   };
 }
 

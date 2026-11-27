@@ -148,6 +148,10 @@ const alternateUrls = Object.fromEntries(
           </dl>
         </section>
       )}
+
+      {post.sanityDisclosure && (
+        <p class="thought-disclosure">{t("thoughts.sanityDisclosure")}</p>
+      )}
     </article>
 
     <aside id="thoughts">
