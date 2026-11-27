@@ -46,7 +46,14 @@ const pathWithoutLocale = cleanPath.replace(/^\/(bg|es|ru)/, "").replace(/\/$/, 
 
 const isHome = pathWithoutLocale === "/" || pathWithoutLocale === "";
 
-const upwork = (await getContacts()).find((link) => link.platform === "upwork")?.url;
+// Every profile Ivan controls (not the email), query strings dropped (referral and locale tags).
+const profiles = (await getContacts())
+  .filter((link) => link.platform !== "email")
+  .map((link) => {
+    const url = new URL(link.url);
+    return `${url.origin}${url.pathname.replace(/\/$/, "")}`;
+  });
+
 const personSchema = {
   "@type": "Person",
   "@id": "https://weblateweb.dev/#person",
@@ -56,26 +63,41 @@ const personSchema = {
   url: "https://weblateweb.dev",
   image: "https://weblateweb.dev/opengraph.webp",
   email: "ivan@weblateweb.dev",
-  sameAs: [
-    "https://github.com/Pozdnovskii",
-    "https://www.linkedin.com/in/ivan-pozdnovskii",
-    ...(upwork ? [upwork] : []),
-  ],
+  worksFor: { "@id": "https://weblateweb.dev/#organization" },
+  sameAs: profiles,
   knowsAbout: [
     "Astro",
+    "Sanity",
+    "Cloudflare Workers",
     "Tailwind CSS",
-    "SEO",
+    "TypeScript",
+    "Technical SEO",
+    "Core Web Vitals",
     "Web Accessibility",
     "Web Performance",
+    "Website Migration",
     "Webflow",
-    "Webstudio",
     "Shopify",
   ],
 };
 
+// Weblate is Ivan's one-person brand; Ahrefs and AI assistants look for an
+// Organization with sameAs on the homepage, so it points at the same profiles.
+const organizationSchema = {
+  "@type": "Organization",
+  "@id": "https://weblateweb.dev/#organization",
+  name: "Weblate",
+  url: "https://weblateweb.dev",
+  logo: "https://weblateweb.dev/favicon.svg",
+  description: t("meta.description"),
+  email: "ivan@weblateweb.dev",
+  founder: { "@id": "https://weblateweb.dev/#person" },
+  sameAs: profiles,
+};
+
 const homeSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema],
+  "@graph": [organizationSchema, personSchema],
 };
 const finalSchema = schema ?? (isHome ? homeSchema : null);                                                                                                          
 ---
