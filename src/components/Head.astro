@@ -31,6 +31,7 @@ const {
 } = Astro.props;
 const ogImage = Astro.props.ogImage ?? defaultOgImage;
 const t = useTranslations(locale);
+const cyrillic = locale === "bg" || locale === "ru";
 const title = Astro.props.title ?? t("meta.title");
 const description = Astro.props.description ?? t("meta.description");
 
@@ -38,9 +39,10 @@ const localeMap: Record<Locale, string> = {
   en: "en_US",
   bg: "bg_BG",
   es: "es_ES",
+  ru: "ru_RU",
 };
 
-const pathWithoutLocale = cleanPath.replace(/^\/(bg|es)/, "").replace(/\/$/, "");
+const pathWithoutLocale = cleanPath.replace(/^\/(bg|es|ru)/, "").replace(/\/$/, "");
 
 const isHome = pathWithoutLocale === "/" || pathWithoutLocale === "";
 
@@ -102,6 +104,7 @@ const finalSchema = schema ?? (isHome ? homeSchema : null);
         {alternateUrls.en && <link rel="alternate" hreflang="en" href={alternateUrls.en} />}
         {alternateUrls.bg && <link rel="alternate" hreflang="bg" href={alternateUrls.bg} />}
         {alternateUrls.es && <link rel="alternate" hreflang="es" href={alternateUrls.es} />}
+        {alternateUrls.ru && <link rel="alternate" hreflang="ru" href={alternateUrls.ru} />}
         {alternateUrls.en && <link rel="alternate" hreflang="x-default" href={alternateUrls.en} />}
       </>
     ) : (
@@ -109,6 +112,7 @@ const finalSchema = schema ?? (isHome ? homeSchema : null);
         <link rel="alternate" hreflang="en" href={new URL(pathWithoutLocale, Astro.site)} />
         <link rel="alternate" hreflang="bg" href={new URL(`/bg${pathWithoutLocale}`, Astro.site)} />
         <link rel="alternate" hreflang="es" href={new URL(`/es${pathWithoutLocale}`, Astro.site)} />
+        <link rel="alternate" hreflang="ru" href={new URL(`/ru${pathWithoutLocale}`, Astro.site)} />
         <link rel="alternate" hreflang="x-default" href={new URL(pathWithoutLocale, Astro.site)} />
       </>
     )}
@@ -133,8 +137,8 @@ const finalSchema = schema ?? (isHome ? homeSchema : null);
       <script type="application/ld+json" set:html={JSON.stringify(finalSchema)}></script>
     )}      
 
-    {/* Not preloaded where unused: the Bulgarian pages use system fonts (global.css). */}
-    <Font cssVariable="--font-space-grotesk" preload={locale !== "bg"} />
-    <Font cssVariable="--font-space-mono" preload={locale !== "bg"} />
+    {/* Not preloaded where unused: the Cyrillic pages use system fonts (global.css). */}
+    <Font cssVariable="--font-space-grotesk" preload={!cyrillic} />
+    <Font cssVariable="--font-space-mono" preload={!cyrillic} />
     <ClientRouter />
   </head>

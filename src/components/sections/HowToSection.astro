@@ -51,7 +51,7 @@ const tabs = (await getPrinciples(locale)).map(({ group, items }) => ({
           {tab.items.map((item) => (
             <article>
               <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <p class="text-pretty">{item.description}</p>
               <PrinciplesIcon />
             </article>
           ))}

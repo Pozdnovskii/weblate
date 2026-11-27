@@ -12,7 +12,7 @@ export default defineConfig({
   // "custom" did too, but broke /_image in dev, where Sharp cannot load in workerd.
   adapter: cloudflare({ imageService: "compile", prerenderEnvironment: "node" }),
   i18n: {
-    locales: ["en", "bg", "es"],
+    locales: ["en", "bg", "es", "ru"],
     defaultLocale: "en",
   },
   vite: {
@@ -29,7 +29,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: "en",
-        locales: { en: "en-US", bg: "bg-BG", es: "es-ES" },
+        locales: { en: "en-US", bg: "bg-BG", es: "es-ES", ru: "ru-RU" },
       },
     }),
   ],

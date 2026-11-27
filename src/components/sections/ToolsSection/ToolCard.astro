@@ -17,10 +17,10 @@ const { figcaption, logos } = Astro.props;
         {logos.map((Logo) => (
           <Logo />
         ))}
-        <figcaption>{figcaption}</figcaption>
+        <figcaption class="text-pretty">{figcaption}</figcaption>
       </figure>
     ) : (
-      <p>{figcaption}</p>
+      <p class="text-pretty">{figcaption}</p>
     )
   }
 </li>

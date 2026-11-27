@@ -25,6 +25,7 @@ export type Review = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   order: number;
 };
@@ -40,11 +41,13 @@ export type Principle = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   description?: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   order: number;
 };
@@ -59,6 +62,7 @@ export type ToolGroup = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   logos?: Array<string>;
   order: number;
@@ -74,11 +78,13 @@ export type ServiceCard = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   text?: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   icon: "code" | "migration" | "upgrade" | "design";
   order: number;
@@ -94,6 +100,7 @@ export type Service = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
 };
 
@@ -200,6 +207,7 @@ export type Project = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   services?: Array<
     {
@@ -232,11 +240,13 @@ export type Thought = {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   description?: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   mainImage: {
     asset?: SanityImageAssetReference;
@@ -247,6 +257,7 @@ export type Thought = {
       en?: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     _type: "image";
   };
@@ -254,16 +265,19 @@ export type Thought = {
     en: Slug;
     bg?: Slug;
     es?: Slug;
+    ru?: Slug;
   };
   metaTitle?: {
     en?: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   metaDescription?: {
     en?: string;
     bg?: string;
     es?: string;
+    ru?: string;
   };
   date: string;
   order: number;
@@ -272,11 +286,13 @@ export type Thought = {
       en: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     answer?: {
       en: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     _type: "faqItem";
     _key: string;
@@ -355,6 +371,42 @@ export type Thought = {
         }
     >;
     es?: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            blank?: boolean;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          label?: string;
+          _type: "contacts";
+          _key: string;
+        }
+      | {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          caption?: string;
+          _type: "image";
+          _key: string;
+        }
+    >;
+    ru?: Array<
       | {
           children?: Array<{
             marks?: Array<string>;
@@ -532,16 +584,19 @@ export type THOUGHT_CARDS_QUERY_RESULT = Array<{
     en: Slug;
     bg?: Slug;
     es?: Slug;
+    ru?: Slug;
   };
   title: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   description: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   date: string;
   mainImage: {
@@ -553,6 +608,7 @@ export type THOUGHT_CARDS_QUERY_RESULT = Array<{
       en?: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     _type: "image";
   };
@@ -567,38 +623,44 @@ export type THOUGHT_PATHS_QUERY_RESULT = Array<{
     en: Slug;
     bg?: Slug;
     es?: Slug;
+    ru?: Slug;
   };
 }>;
 
 // Source: ../src/lib/queries.ts
 // Variable: THOUGHT_QUERY
-// Query: *[_type == "thought" && slug.en.current == $enSlug][0]{    "enSlug": slug.en.current,    slug,    title,    description,    metaTitle,    metaDescription,    date,    "updatedAt": _updatedAt,    mainImage,    "body": body{      "en": en[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },      "bg": bg[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }    },    faq  }
+// Query: *[_type == "thought" && slug.en.current == $enSlug][0]{    "enSlug": slug.en.current,    slug,    title,    description,    metaTitle,    metaDescription,    date,    "updatedAt": _updatedAt,    mainImage,    "body": body{      "en": en[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },      "bg": bg[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },      "ru": ru[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }    },    faq  }
 export type THOUGHT_QUERY_RESULT = {
   enSlug: string | null;
   slug: {
     en: Slug;
     bg?: Slug;
     es?: Slug;
+    ru?: Slug;
   } | null;
   title: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   description: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   metaTitle: {
     en?: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   metaDescription: {
     en?: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   date: string;
   updatedAt: string;
@@ -611,6 +673,7 @@ export type THOUGHT_QUERY_RESULT = {
       en?: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     _type: "image";
   };
@@ -735,17 +798,59 @@ export type THOUGHT_QUERY_RESULT = {
           _key: string;
         }
     > | null;
+    ru: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            blank?: boolean;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          label?: string;
+          _type: "contacts";
+          _key: string;
+        }
+      | {
+          asset: {
+            url: string;
+            width: number | null;
+            height: number | null;
+          } | null;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          caption?: string;
+          _type: "image";
+          _key: string;
+        }
+    > | null;
   } | null;
   faq: Array<{
     question?: {
       en: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     answer?: {
       en: string;
       bg?: string;
       es?: string;
+      ru?: string;
     };
     _type: "faqItem";
     _key: string;
@@ -769,11 +874,13 @@ export type SERVICE_CARDS_QUERY_RESULT = Array<{
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   text: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   icon: "code" | "design" | "migration" | "upgrade";
 }>;
@@ -786,6 +893,7 @@ export type TOOL_GROUPS_QUERY_RESULT = Array<{
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   logos: Array<string> | null;
 }>;
@@ -799,11 +907,13 @@ export type PRINCIPLES_QUERY_RESULT = Array<{
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   description: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
 }>;
 
@@ -815,6 +925,7 @@ export type REVIEWS_QUERY_RESULT = Array<{
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
 }>;
 
@@ -842,16 +953,19 @@ export type PROJECTS_QUERY_RESULT = Array<{
     en: Slug;
     bg?: Slug;
     es?: Slug;
+    ru?: Slug;
   } | null;
   description: {
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null;
   services: Array<{
     en: string;
     bg?: string;
     es?: string;
+    ru?: string;
   } | null> | null;
   tools: Array<string> | null;
   desktopImage: {
@@ -879,7 +993,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "thought" && defined(slug.en.current)] | order(order asc, date desc) {\n    "enSlug": slug.en.current,\n    slug,\n    title,\n    description,\n    date,\n    mainImage\n  }\n': THOUGHT_CARDS_QUERY_RESULT;
     '\n  *[_type == "thought" && defined(slug.en.current)]{\n    "enSlug": slug.en.current,\n    slug\n  }\n': THOUGHT_PATHS_QUERY_RESULT;
-    '\n  *[_type == "thought" && slug.en.current == $enSlug][0]{\n    "enSlug": slug.en.current,\n    slug,\n    title,\n    description,\n    metaTitle,\n    metaDescription,\n    date,\n    "updatedAt": _updatedAt,\n    mainImage,\n    "body": body{\n      "en": en[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },\n      "bg": bg[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },\n      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }\n    },\n    faq\n  }\n': THOUGHT_QUERY_RESULT;
+    '\n  *[_type == "thought" && slug.en.current == $enSlug][0]{\n    "enSlug": slug.en.current,\n    slug,\n    title,\n    description,\n    metaTitle,\n    metaDescription,\n    date,\n    "updatedAt": _updatedAt,\n    mainImage,\n    "body": body{\n      "en": en[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },\n      "bg": bg[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },\n      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },\n      "ru": ru[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }\n    },\n    faq\n  }\n': THOUGHT_QUERY_RESULT;
     '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    "heroBg": { "url": heroBg.asset->url }\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "serviceCard"] | order(order asc) { title, text, icon }\n': SERVICE_CARDS_QUERY_RESULT;
     '\n  *[_type == "toolGroup"] | order(order asc) { caption, logos }\n': TOOL_GROUPS_QUERY_RESULT;

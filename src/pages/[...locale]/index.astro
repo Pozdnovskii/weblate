@@ -19,6 +19,7 @@ export const getStaticPaths = (() => {
     { params: { locale: undefined }, props: { locale: defaultLang } },
     { params: { locale: "bg" }, props: { locale: "bg" as Locale } },
     { params: { locale: "es" }, props: { locale: "es" as Locale } },
+    { params: { locale: "ru" }, props: { locale: "ru" as Locale } },
   ];
 }) satisfies GetStaticPaths;
 
@@ -61,7 +62,7 @@ const { locale } = Astro.props;
   }
 
   document.addEventListener("astro:page-load", () => {
-    if (location.pathname === "/" || location.pathname.match(/^\/(bg|es)\/?$/)) {
+    if (location.pathname === "/" || location.pathname.match(/^\/(bg|es|ru)\/?$/)) {
       initHomePage();
     }
   });

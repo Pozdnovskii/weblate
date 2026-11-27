@@ -1,7 +1,7 @@
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
 import { type Locale, defaultLang } from "./ui";
 
-const LOCALES: Locale[] = ["en", "bg", "es"];
+const LOCALES: Locale[] = ["en", "bg", "es", "ru"];
 
 /** A translatedField() object from Studio: one key per locale, `en` required. */
 export type Translated<T = string> = Partial<Record<Locale, T>>;
@@ -63,7 +63,7 @@ export function defaultAlternateUrls(url: URL): Record<Locale, string> {
   const slug = url.pathname
     .replace(/index\.html$/, "")
     .replace(/\.html$/, "")
-    .replace(/^\/(bg|es)(\/|$)/, "")
+    .replace(/^\/(bg|es|ru)(\/|$)/, "")
     .replace(/^\//, "")
     .replace(/\/$/, "");
 

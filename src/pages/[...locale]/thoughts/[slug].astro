@@ -11,7 +11,7 @@ import { getThought, getThoughtPaths } from "@lib/queries";
 import { urlFor } from "@lib/image";
 
 export const getStaticPaths = (async () => {
-  const locales: Locale[] = ["en", "bg", "es"];
+  const locales: Locale[] = ["en", "bg", "es", "ru"];
   const paths = await getThoughtPaths();
 
   return locales.flatMap((locale) =>
@@ -103,7 +103,7 @@ const articleSchema = {
 };
 
 const alternateUrls = Object.fromEntries(
-  (["en", "bg", "es"] as Locale[])
+  (["en", "bg", "es", "ru"] as Locale[])
     .filter((l) => slugs[l])
     .map((l) => [l, getAbsoluteLocaleUrl(l, `thoughts/${slugs[l]}`)]),
 );

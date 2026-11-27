@@ -34,7 +34,7 @@ const cards = await getServiceCards(locale);
 
       return (
         <ServiceCard index={index} title={card.title}>
-          {card.paragraphs.map((p) => <p>{p}</p>)}
+          {card.paragraphs.map((p) => <p class="text-pretty">{p}</p>)}
           {isLast && (
             <aside
               slot="aside"

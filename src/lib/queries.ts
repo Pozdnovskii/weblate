@@ -26,7 +26,7 @@ type PortableTextContacts = { _key: string; _type: "contacts" };
 
 export type ThoughtBodyBlock = TextBlock | PortableTextImage | PortableTextContacts;
 
-const LOCALES: Locale[] = ["en", "bg", "es"];
+const LOCALES: Locale[] = ["en", "bg", "es", "ru"];
 
 // The raw Sanity image object (asset ref + hotspot/crop), so `urlFor` can honour
 // the hotspot. `alt` is resolved to a single locale in JS.
@@ -96,7 +96,8 @@ export const THOUGHT_QUERY = defineQuery(`
     "body": body{
       "en": en[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },
       "bg": bg[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },
-      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }
+      "es": es[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } },
+      "ru": ru[]{ ..., _type == "image" => { ..., "asset": asset->{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height } } }
     },
     faq
   }

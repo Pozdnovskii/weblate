@@ -48,9 +48,10 @@
 }
 
 @layer base {
-  /* Space Grotesk and Space Mono have no Cyrillic: the Bulgarian pages use the
-     system fonts throughout rather than mixing them letter by letter. */
-  html:lang(bg) {
+  /* Space Grotesk and Space Mono have no Cyrillic: the Bulgarian and Russian
+     pages use the system fonts throughout rather than mixing them letter by letter. */
+  html:lang(bg),
+  html:lang(ru) {
     --font-body: system-ui, sans-serif;
     --font-secondary: ui-monospace, monospace;
   }

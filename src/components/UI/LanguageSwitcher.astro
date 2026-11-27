@@ -15,7 +15,7 @@ const cleanPath = Astro.url.pathname
   .replace(/\.html$/, "")
   .replace(/\/$/, "");
 
-const pathWithoutLocale = cleanPath.replace(/^\/(bg|es)/, "") || "/";
+const pathWithoutLocale = cleanPath.replace(/^\/(bg|es|ru)/, "") || "/";
 ---
 
 <ul aria-label={t("languageSwitcher.label")} id="language-switcher">

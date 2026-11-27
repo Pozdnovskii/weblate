@@ -18,7 +18,7 @@ export const CHAT_MODEL = "claude-haiku-5-5";
 /** USD per 1M tokens (prompts up to 100K tokens). */
 export const CHAT_PRICE = { input: 0.1, output: 0.5 };
 
-export const CHAT_LOCALES = ["en", "bg", "es"] as const;
+export const CHAT_LOCALES = ["en", "bg", "es", "ru"] as const;
 export type ChatLocale = (typeof CHAT_LOCALES)[number];
 
 const SITE = "https://weblateweb.dev";
@@ -53,7 +53,7 @@ const URLS: Record<string, (hit: Hit, locale: ChatLocale) => string | null> = {
 // Every locale is fetched and one is chosen in JS (`loc`), like src/lib/queries.ts.
 const PROJECTION = `{
   _type, title, name, description, link, slug,
-  "body": { "en": pt::text(body.en), "bg": pt::text(body.bg), "es": pt::text(body.es) },
+  "body": { "en": pt::text(body.en), "bg": pt::text(body.bg), "es": pt::text(body.es), "ru": pt::text(body.ru) },
   faq[]{ question, answer },
   "services": services[]->title,
   "tools": tools[]->name,
@@ -62,8 +62,8 @@ const PROJECTION = `{
 const SEMANTIC_QUERY = `*[_type in $types] | score(text::semanticSimilarity($q)) | order(_score desc)[0...${HITS}]${PROJECTION}`;
 /** When semantic search fails (quota used up, embeddings off): keyword matching. */
 const KEYWORD_QUERY = `*[_type in $types] | score([
-  name, title.en, title.bg, title.es, title, description.en, description.bg, description.es,
-  pt::text(body.en), pt::text(body.bg), pt::text(body.es)
+  name, title.en, title.bg, title.es, title.ru, title, description.en, description.bg, description.es, description.ru,
+  pt::text(body.en), pt::text(body.bg), pt::text(body.es), pt::text(body.ru)
 ] match $q) | order(_score desc)[0...${HITS}]${PROJECTION}`;
 
 /** Facts for every answer, edited in Studio. */
@@ -120,7 +120,7 @@ function factsBlock(f: Facts, locale: ChatLocale): string {
     .join("\n\n");
 }
 
-const system = (locale: ChatLocale, f: Facts) => `You are the assistant on weblateweb.dev, the personal site of Ivan Pozdnovskii (Иван Поздновски in Bulgarian), a web developer. Speak about Ivan in the third person; you are his site's assistant, not Ivan himself.
+const system = (locale: ChatLocale, f: Facts) => `You are the assistant on weblateweb.dev, the personal site of Ivan Pozdnovskii (Иван Поздновски in Bulgarian, Иван Поздновский in Russian), a web developer. Speak about Ivan in the third person; you are his site's assistant, not Ivan himself.
 
 Facts from the site, for any question:
 ${factsBlock(f, locale)}
