@@ -50,10 +50,16 @@ const URLS: Record<string, (hit: Hit, locale: ChatLocale) => string | null> = {
   tool: (_, locale) => `${home(locale)}#tools`,
 };
 
+// pt::text skips custom blocks, so cost charts are fetched on their own.
+const CHART = `{ title, seriesA, seriesB, note, rows[]{ label, detail, a, b, bMax } }`;
 // Every locale is fetched and one is chosen in JS (`loc`), like src/lib/queries.ts.
 const PROJECTION = `{
   _type, title, name, description, link, slug,
   "body": { "en": pt::text(body.en), "bg": pt::text(body.bg), "es": pt::text(body.es), "ru": pt::text(body.ru) },
+  "charts": {
+    "en": body.en[_type == "costChart"]${CHART}, "bg": body.bg[_type == "costChart"]${CHART},
+    "es": body.es[_type == "costChart"]${CHART}, "ru": body.ru[_type == "costChart"]${CHART}
+  },
   faq[]{ question, answer },
   "services": services[]->title,
   "tools": tools[]->name,
@@ -139,6 +145,13 @@ In Russian, Bulgarian and other Cyrillic languages, write his name in Cyrillic: 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 type Localized<T> = Partial<Record<ChatLocale, T | null>> | null;
+type CostChart = {
+  title: string;
+  seriesA: string;
+  seriesB: string;
+  note: string | null;
+  rows: { label: string; detail: string | null; a: number; b: number; bMax: number | null }[];
+};
 type Hit = {
   _type: string;
   title: Localized<string> | string | null;
@@ -147,6 +160,7 @@ type Hit = {
   link: string | null;
   slug: Localized<{ current?: string }>;
   body: Localized<string>;
+  charts: Localized<CostChart[]>;
   faq: { question: Localized<string>; answer: Localized<string> }[] | null;
   services: Localized<string>[] | null;
   tools: (string | null)[] | null;
@@ -252,6 +266,13 @@ const escape = (value: string) => value.replace(/[&<>"]/g, (c) => `&#${c.charCod
 
 function documentText(hit: Hit, locale: ChatLocale): string {
   const parts = [loc(hit.description, locale), loc(hit.body, locale)?.slice(0, TEXT_MAX)];
+  for (const chart of loc(hit.charts, locale) ?? []) {
+    const rows = chart.rows.map(
+      (r) =>
+        `- ${r.label}${r.detail ? ` (${r.detail})` : ""}: ${chart.seriesA} $${r.a}, ${chart.seriesB} $${r.b}${r.bMax != null ? `–$${r.bMax}` : ""}`,
+    );
+    parts.push([`${chart.title}:`, ...rows, chart.note].filter(Boolean).join("\n"));
+  }
   if (hit.link) parts.push(`Website: ${hit.link}`);
   if (hit.services?.length) parts.push(`Services: ${hit.services.map((s) => loc(s, locale)).filter(Boolean).join(", ")}`);
   if (hit.tools?.length) parts.push(`Technologies: ${hit.tools.filter(Boolean).join(", ")}`);

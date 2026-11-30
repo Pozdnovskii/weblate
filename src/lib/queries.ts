@@ -3,7 +3,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { sanityClient } from "@lib/sanity";
 import type { Locale } from "@i18n/ui";
 import { pick, pickDeep } from "@i18n/utils";
-import type { TextBlock } from "@lib/portableText";
+import type { CostChartBlock, TextBlock } from "@lib/portableText";
 
 // Every query below is one literal string, and the locale is chosen in JS
 // afterwards rather than interpolated into the GROQ. Sanity TypeGen only
@@ -24,7 +24,11 @@ type PortableTextImage = {
 
 type PortableTextContacts = { _key: string; _type: "contacts" };
 
-export type ThoughtBodyBlock = TextBlock | PortableTextImage | PortableTextContacts;
+export type ThoughtBodyBlock =
+  | TextBlock
+  | PortableTextImage
+  | PortableTextContacts
+  | CostChartBlock;
 
 const LOCALES: Locale[] = ["en", "bg", "es", "ru"];
 

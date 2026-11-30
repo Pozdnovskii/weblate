@@ -24,6 +24,24 @@ export type TextBlock = {
   markDefs?: PTLink[];
 };
 
+/** Two prices per row, drawn as bars over a real table (studio/schemas/thought.ts). */
+export type CostChartBlock = {
+  _key: string;
+  _type: "costChart";
+  title: string;
+  seriesA: string;
+  seriesB: string;
+  rows: {
+    _key: string;
+    label: string;
+    detail?: string;
+    a: number;
+    b: number;
+    bMax?: number;
+  }[];
+  note?: string;
+};
+
 export function escape(text: unknown): string {
   if (text == null) return "";
   return String(text)

@@ -119,3 +119,48 @@
     }
   }
 }
+
+/* Cost chart (CostChart.astro): a table drawn as bars, as in the LinkedIn image. */
+.prose > .cost-chart {
+  & > table {
+    @apply w-full border-collapse;
+  }
+
+  & tbody + tbody > tr:first-child > th {
+    @apply pt-8;
+  }
+
+  & th[scope="rowgroup"] {
+    @apply pb-3 text-left font-normal text-white;
+
+    & > small {
+      @apply heading-mono mt-1 block text-xs text-neutral-400;
+    }
+  }
+
+  & th[scope="row"] {
+    @apply heading-mono w-[7.5rem] py-1 pr-3 text-left align-middle text-xs font-normal text-neutral-400 max-xs:w-[5.5rem];
+  }
+
+  & td {
+    @apply flex items-center gap-3 py-1 text-lg whitespace-nowrap text-white;
+  }
+
+  & tr[data-series="b"] > td {
+    @apply text-blue-300;
+  }
+
+  & .cost-chart__bar {
+    @apply block h-6 min-w-1 shrink-0 bg-neutral-200;
+    /* The widest price takes 70% of the cell, leaving room for its label. */
+    width: calc(var(--w) * 0.7);
+  }
+
+  & tr[data-series="b"] .cost-chart__bar {
+    @apply bg-blue-300;
+  }
+
+  & > figcaption {
+    @apply heading-mono mt-6 text-xs text-neutral-400;
+  }
+}

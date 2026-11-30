@@ -1,7 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import SocialLinksList from "@components/UI/SocialLinksList.astro";
-import { inlineHTML, type TextBlock } from "@lib/portableText";
+import CostChart from "./CostChart.astro";
+import {
+  inlineHTML,
+  type CostChartBlock,
+  type TextBlock,
+} from "@lib/portableText";
 
 type ImageBlock = {
   _key: string;
@@ -13,13 +18,14 @@ type ImageBlock = {
 
 type ContactsBlock = { _key: string; _type: "contacts" };
 
-type Block = TextBlock | ImageBlock | ContactsBlock;
+type Block = TextBlock | ImageBlock | ContactsBlock | CostChartBlock;
 
 type Chunk =
   | { kind: "block"; block: TextBlock }
   | { kind: "list"; listItem: "bullet" | "number"; items: TextBlock[] }
   | { kind: "image"; block: ImageBlock }
-  | { kind: "contacts" };
+  | { kind: "contacts" }
+  | { kind: "costChart"; block: CostChartBlock };
 
 interface Props {
   body: Block[];
@@ -31,6 +37,8 @@ const chunks: Chunk[] = [];
 for (const raw of body as Block[]) {
   if (raw._type === "image") {
     chunks.push({ kind: "image", block: raw });
+  } else if (raw._type === "costChart") {
+    chunks.push({ kind: "costChart", block: raw });
   } else if (raw._type === "contacts") {
     chunks.push({ kind: "contacts" });
   } else if (raw._type === "block" && raw.listItem) {
@@ -66,6 +74,8 @@ for (const raw of body as Block[]) {
         </figure>
       );
     }
+
+    if (chunk.kind === "costChart") return <CostChart chart={chunk.block} />;
 
     if (chunk.kind === "contacts") {
       return (

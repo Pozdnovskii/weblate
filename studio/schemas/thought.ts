@@ -186,6 +186,49 @@ export const thought = defineType({
               preview: { prepare: () => ({ title: "Contact icons" }) },
             }),
             defineArrayMember({
+              type: "object",
+              name: "costChart",
+              title: "Cost chart",
+              description:
+                "Two prices per row, drawn as bars. Rendered as a real table, so search engines and screen readers read the numbers.",
+              fields: [
+                defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
+                defineField({ name: "seriesA", title: "First column", type: "string", initialValue: "Webflow", validation: (r) => r.required() }),
+                defineField({ name: "seriesB", title: "Second column", type: "string", initialValue: "Sanity + Astro", validation: (r) => r.required() }),
+                defineField({
+                  name: "rows",
+                  title: "Rows",
+                  type: "array",
+                  validation: (r) => r.required().min(1),
+                  of: [
+                    defineArrayMember({
+                      type: "object",
+                      name: "costRow",
+                      fields: [
+                        defineField({ name: "label", title: "Label", type: "string", validation: (r) => r.required() }),
+                        defineField({ name: "detail", title: "Detail", type: "string", description: "e.g. 3 languages · 200 GB · +1 editor" }),
+                        defineField({ name: "a", title: "First price", type: "number", validation: (r) => r.required().min(0) }),
+                        defineField({ name: "b", title: "Second price", type: "number", validation: (r) => r.required().min(0) }),
+                        defineField({ name: "bMax", title: "Second price, upper bound", type: "number", description: "Optional: shows a range, e.g. $0 … $540" }),
+                      ],
+                      preview: {
+                        select: { title: "label", a: "a", b: "b", bMax: "bMax" },
+                        prepare: ({ title, a, b, bMax }) => ({
+                          title,
+                          subtitle: `$${a} vs $${b}${bMax != null ? ` … $${bMax}` : ""}`,
+                        }),
+                      },
+                    }),
+                  ],
+                }),
+                defineField({ name: "note", title: "Note", type: "string", description: "Small print under the chart" }),
+              ],
+              preview: {
+                select: { title: "title" },
+                prepare: ({ title }) => ({ title: title ?? "Cost chart", subtitle: "Cost chart" }),
+              },
+            }),
+            defineArrayMember({
               type: "image",
               options: { hotspot: true },
               fields: [

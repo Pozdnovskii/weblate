@@ -325,6 +325,23 @@ export type Thought = {
           _key: string;
         }
       | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
+          _key: string;
+        }
+      | {
           asset?: SanityImageAssetReference;
           media?: unknown;
           hotspot?: SanityImageHotspot;
@@ -358,6 +375,23 @@ export type Thought = {
       | {
           label?: string;
           _type: "contacts";
+          _key: string;
+        }
+      | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
           _key: string;
         }
       | {
@@ -397,6 +431,23 @@ export type Thought = {
           _key: string;
         }
       | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
+          _key: string;
+        }
+      | {
           asset?: SanityImageAssetReference;
           media?: unknown;
           hotspot?: SanityImageHotspot;
@@ -430,6 +481,23 @@ export type Thought = {
       | {
           label?: string;
           _type: "contacts";
+          _key: string;
+        }
+      | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
           _key: string;
         }
       | {
@@ -705,6 +773,23 @@ export type THOUGHT_QUERY_RESULT = {
           _key: string;
         }
       | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
+          _key: string;
+        }
+      | {
           asset: {
             url: string;
             width: number | null;
@@ -742,6 +827,23 @@ export type THOUGHT_QUERY_RESULT = {
       | {
           label?: string;
           _type: "contacts";
+          _key: string;
+        }
+      | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
           _key: string;
         }
       | {
@@ -785,6 +887,23 @@ export type THOUGHT_QUERY_RESULT = {
           _key: string;
         }
       | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
+          _key: string;
+        }
+      | {
           asset: {
             url: string;
             width: number | null;
@@ -822,6 +941,23 @@ export type THOUGHT_QUERY_RESULT = {
       | {
           label?: string;
           _type: "contacts";
+          _key: string;
+        }
+      | {
+          title: string;
+          seriesA: string;
+          seriesB: string;
+          rows: Array<{
+            label: string;
+            detail?: string;
+            a: number;
+            b: number;
+            bMax?: number;
+            _type: "costRow";
+            _key: string;
+          }>;
+          note?: string;
+          _type: "costChart";
           _key: string;
         }
       | {

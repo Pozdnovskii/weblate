@@ -1,0 +1,59 @@
+---
+import type { CostChartBlock } from "@lib/portableText";
+
+// A real <table> (one row group per site) with the bars drawn in CSS, so the
+// numbers stay text for search engines, AI crawlers and screen readers. The
+// title is the section's h2 and names the table, so it is not said twice.
+interface Props {
+  chart: CostChartBlock;
+}
+
+const { chart } = Astro.props;
+// The articles write "$1 044" / "$1.044": the dollar sign first in every
+// locale, the locale's own grouping (Spanish groups four digits too).
+const grouping = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
+  useGrouping: "always",
+});
+const money = { format: (n: number) => `$${grouping.format(n)}` };
+const max = Math.max(...chart.rows.flatMap((r) => [r.a, r.bMax ?? r.b]), 1);
+// A zero still gets a hairline, so the empty bar reads as "nothing", not "missing".
+const width = (n: number) => `${(n / max) * 100}%`;
+const titleId = `cost-chart-${chart._key}`;
+---
+
+<h2 id={titleId}>{chart.title}</h2>
+<figure class="cost-chart">
+  <table aria-labelledby={titleId}>
+    {
+      chart.rows.map((row) => (
+        <tbody>
+          <tr>
+            <th scope="rowgroup" colspan="2">
+              {row.label}
+              {row.detail && <small>{row.detail}</small>}
+            </th>
+          </tr>
+          <tr>
+            <th scope="row">{chart.seriesA}</th>
+            <td>
+              <span class="cost-chart__bar" style={`--w: ${width(row.a)}`} />
+              {money.format(row.a)}
+            </td>
+          </tr>
+          <tr data-series="b">
+            <th scope="row">{chart.seriesB}</th>
+            <td>
+              <span
+                class="cost-chart__bar"
+                style={`--w: ${width(row.bMax ?? row.b)}`}
+              />
+              {money.format(row.b)}
+              {row.bMax != null && ` … ${money.format(row.bMax)}`}
+            </td>
+          </tr>
+        </tbody>
+      ))
+    }
+  </table>
+  {chart.note && <figcaption>{chart.note}</figcaption>}
+</figure>
