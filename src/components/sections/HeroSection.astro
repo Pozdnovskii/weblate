@@ -68,7 +68,9 @@ const h1Width = { en: "w-[15em]", bg: "w-[15.5em]", es: "w-[16em]", ru: "w-[15.5
   </p>
 </section>
 
-<picture>
+{/* `contents`: the absolute <img> must stay a direct flex child of #main, which
+    is what puts it at the top; a <picture> box would push it below the hero. */}
+<picture class="contents">
   <source
     media="(min-width: 40rem)"
     type="image/avif"
