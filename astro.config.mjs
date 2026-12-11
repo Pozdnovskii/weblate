@@ -5,10 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
 import cloudflare from "@astrojs/cloudflare";
+import { napiImageService } from "@astrojs/image-napi";
 
 export default defineConfig({
   // Only for /api/chat (prerender = false); every page stays static, prerendered
-  // in Node. "compile" optimises images at build with the Sharp config below;
+  // in Node. "compile" optimises images at build with the service below;
   // "custom" did too, but broke /_image in dev, where Sharp cannot load in workerd.
   adapter: cloudflare({ imageService: "compile", prerenderEnvironment: "node" }),
   i18n: {
@@ -36,14 +37,14 @@ export default defineConfig({
   image: {
     layout: "constrained",
     domains: ["cdn.sanity.io"],
+    // Same split the adapter's "compile" mode builds for Sharp: the native
+    // service runs at build in Node, the worker only gets the workerd stub.
     service: {
-      entrypoint: "astro/assets/services/sharp",
-      config: {
-        // effort 6 took ~30x longer than 4 (Sharp's default) for ~3% smaller files;
-        // with ~260 variants it was 5 of the 6 build minutes.
-        webp: { effort: 4, quality: 80 },
-        avif: { effort: 9, quality: 70 },
-      },
+      build: napiImageService({
+        webp: { quality: 80 },
+        avif: { quality: 70 },
+      }),
+      runtime: { entrypoint: "@astrojs/cloudflare/image-service-workerd" },
     },
   },
   experimental: {
