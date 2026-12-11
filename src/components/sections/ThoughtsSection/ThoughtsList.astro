@@ -30,13 +30,13 @@ const posts = await getThoughtCards(locale, { excludeEnSlug: excludeId, limit })
 <ul>
   {
     posts.map((post) => {
-      // Sanity does this crop, so the editor's hotspot is honoured here.
+      // Sanity does this crop, so the editor's hotspot is honoured here. Quality
+      // 100 because the build encodes it again; the visitor never gets this file.
       const cardUrl = urlFor(post.mainImage)
         .width(600)
         .height(315)
         .fit("crop")
-        .auto("format")
-        .quality(80)
+        .quality(100)
         .url();
       return (
         <li>
@@ -47,6 +47,7 @@ const posts = await getThoughtCards(locale, { excludeEnSlug: excludeId, limit })
             <p>{post.description}</p>
             {cardUrl && (
               <Image
+                format="avif"
                 src={cardUrl}
                 alt={post.mainImage.alt ?? `${post.title} cover`}
                 width={600}

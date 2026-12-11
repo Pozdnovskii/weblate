@@ -9,10 +9,10 @@ import { sanityClient } from "./sanity";
 // image object (asset._ref + hotspot), not a bare URL string, and only where
 // Sanity itself does the cropping.
 //
-// Where the crop happens matters: Astro's <Image> (Sharp, at build time) crops
+// Where the crop happens matters: Astro's <Image> (napi, at build time) crops
 // centred whenever it gets both width and height, and knows nothing about
 // hotspot. So hotspot reaches the page only for the thoughts card and og:image,
 // which ask Sanity for a cropped rendition; the thought hero and heroBg are
-// cropped by Sharp afterwards regardless.
+// cropped by the build afterwards regardless.
 const builder = createImageUrlBuilder(sanityClient);
 export const urlFor = (source: SanityImageSource) => builder.image(source);

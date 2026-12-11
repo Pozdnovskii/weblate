@@ -41,21 +41,19 @@ if (!post) {
   return Astro.redirect("/404");
 }
 
-// Only resized here — the <Image> below asks for 1600x840, so Sharp does the
-// actual crop (centred, hotspot-blind).
-const heroUrl = urlFor(post.mainImage)
-  .width(1600)
-  .auto("format")
-  .quality(80)
-  .url();
+// The untouched original: the <Image> below resizes it to 1600x840 (covers are
+// uploaded at the og:image ratio, so nothing is cropped) and encodes it once.
+const heroUrl = urlFor(post.mainImage).url();
 
 // Cropped by Sanity and used as a plain URL, so the hotspot applies.
 const ogUrl = urlFor(post.mainImage)
   .width(1200)
   .height(630)
   .fit("crop")
-  .auto("format")
-  .quality(80)
+  // Fixed JPEG, not auto("format"): a crawler sending an AVIF/WebP Accept header
+  // would get a format some link-preview services cannot show.
+  .format("jpg")
+  .quality(85)
   .url();
 const pageUrl = getAbsoluteLocaleUrl(locale, `thoughts/${post.slug}`);
 
@@ -125,6 +123,7 @@ const alternateUrls = Object.fromEntries(
     <article class="prose mx-auto">
       {heroUrl && (
         <Image
+          format="avif"
           class="mb-16 rounded-lg"
           src={heroUrl}
           alt={post.mainImage.alt ?? `${post.title} cover`}

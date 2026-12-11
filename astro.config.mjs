@@ -46,10 +46,9 @@ export default defineConfig({
     // Same split the adapter's "compile" mode builds for Sharp: the native
     // service runs at build in Node, the worker only gets the workerd stub.
     service: {
-      build: napiImageService({
-        webp: { quality: 80 },
-        avif: { quality: 70 },
-      }),
+      // Every image is served as AVIF only (Baseline since 2024), so WebP
+      // options would configure nothing.
+      build: napiImageService({ avif: { quality: 70 } }),
       runtime: { entrypoint: "@astrojs/cloudflare/image-service-workerd" },
     },
   },

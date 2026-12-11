@@ -8,7 +8,7 @@ import { getContacts } from "@lib/queries";
 // build.format: "file" puts ".html" into pathname — strip it so canonical/hreflang match served URLs
 const cleanPath = Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "");
 const canonicalURL = new URL(cleanPath, Astro.site);
-const defaultOgImage = new URL("/opengraph.webp", Astro.site).href;
+const defaultOgImage = new URL("/opengraph.jpg", Astro.site).href;
 const enableAnalytics = import.meta.env.PUBLIC_ENABLE_ANALYTICS === "true";
 
 interface Props {
@@ -61,7 +61,7 @@ const personSchema = {
   jobTitle: t("meta.jobTitle"),
   description: t("meta.description"),
   url: "https://weblateweb.dev",
-  image: "https://weblateweb.dev/opengraph.webp",
+  image: "https://weblateweb.dev/opengraph.jpg",
   email: "ivan@weblateweb.dev",
   worksFor: { "@id": "https://weblateweb.dev/#organization" },
   sameAs: profiles,

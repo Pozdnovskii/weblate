@@ -36,17 +36,23 @@ const projects = await getProjects(locale);
           <article id={`project-${index}`} hidden>
             <div data-project-img>
               <Image
-                src={urlFor(project.desktopImage).width(1200).auto("format").quality(80).url()}
+                format="avif"
+                src={urlFor(project.desktopImage).url()}
                 alt={`${project.title} desktop screenshot`}
                 width={project.desktopImage.width}
                 height={project.desktopImage.height}
+                widths={[640, 960, 1280, 1600]}
+                sizes="(min-width: 96rem) 736px, (min-width: 48rem) 50vw, 100vw"
                 loading="lazy"
               />
               <Image
-                src={urlFor(project.mobileImage).width(600).auto("format").quality(80).url()}
+                format="avif"
+                src={urlFor(project.mobileImage).url()}
                 alt={`${project.title} mobile screenshot`}
                 width={project.mobileImage.width}
                 height={project.mobileImage.height}
+                widths={[180, 360]}
+                sizes="(min-width: 96rem) 164px, (min-width: 48rem) 11vw, 25vw"
                 loading="lazy"
               />
             </div>

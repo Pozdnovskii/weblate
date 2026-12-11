@@ -64,6 +64,7 @@ for (const raw of body as Block[]) {
       return (
         <figure style={`--ratio: ${width / height}`}>
           <Image
+            format="avif"
             src={block.asset.url}
             alt={block.alt ?? ""}
             width={width}

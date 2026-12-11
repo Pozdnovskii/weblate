@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import type { Locale } from "@i18n/ui";
 import { useTranslations } from "@i18n/ui";
 import { getSiteSettings } from "@lib/queries";
@@ -18,6 +18,20 @@ const heroWords = {
   es: ["Desarrollador", "web", "de", "sitios", "rápidos", "con SEO"],
   ru: ["Веб-разработчик", "быстрых", "сайтов", "под", "SEO"],
 };
+
+// Decorative and hidden below `sm`, yet a plain <img> would still be fetched
+// there (display:none does not stop the request). The only <source> matches from
+// `sm` up; below it the <img> falls back to an inline 1x1 GIF, so a phone makes no
+// request at all. <Picture> cannot do this: its sources take no `media`.
+const heroBg = await getImage({
+  src: settings.heroBg.url,
+  width: 2000,
+  height: 1600,
+  widths: [640, 1280, 1920],
+  sizes: "100vw",
+  format: "avif",
+});
+const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 const h1Width = { en: "w-[15em]", bg: "w-[15.5em]", es: "w-[16em]", ru: "w-[15.5em]" };
 ---
@@ -52,14 +66,20 @@ const h1Width = { en: "w-[15em]", bg: "w-[15.5em]", es: "w-[16em]", ru: "w-[15.5
   </p>
 </section>
 
-<Image
-  src={settings.heroBg.url}
-  width={2000}
-  height={1600}
-  alt=""
-  aria-hidden="true"
-  class="absolute -z-1 hidden h-[110svh] w-full max-w-500 object-cover sm:block"
-  widths={[640, 1280, 1920]}
-  sizes="100vw"
-  priority
-/>
+<picture>
+  <source
+    media="(min-width: 40rem)"
+    type="image/avif"
+    srcset={heroBg.srcSet.attribute}
+    sizes="100vw"
+  />
+  <img
+    src={BLANK_GIF}
+    width={heroBg.attributes.width}
+    height={heroBg.attributes.height}
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+    class="absolute -z-1 hidden h-[110svh] w-full max-w-500 object-cover sm:block"
+  />
+</picture>
