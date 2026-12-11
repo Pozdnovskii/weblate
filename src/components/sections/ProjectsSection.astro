@@ -13,6 +13,14 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const projects = await getProjects(locale);
+
+// <Image> also encodes its `src` at the given width. Left at the original size
+// (up to ~2100px) that is the slowest AVIF of all, and no browser ever picks it
+// over the srcset, so cap it at the largest width the page can use.
+const capped = (image: { width: number; height: number }, max: number) => {
+  const width = Math.min(max, image.width);
+  return { width, height: Math.round((width * image.height) / image.width) };
+};
 ---
 
 <Section id="projects" title={t("projects.title")} class="wrapper">
@@ -39,8 +47,7 @@ const projects = await getProjects(locale);
                 format="avif"
                 src={urlFor(project.desktopImage).url()}
                 alt={`${project.title} desktop screenshot`}
-                width={project.desktopImage.width}
-                height={project.desktopImage.height}
+                {...capped(project.desktopImage, 1600)}
                 widths={[640, 960, 1280, 1600]}
                 sizes="(min-width: 96rem) 736px, (min-width: 48rem) 50vw, 100vw"
                 loading="lazy"
@@ -49,8 +56,7 @@ const projects = await getProjects(locale);
                 format="avif"
                 src={urlFor(project.mobileImage).url()}
                 alt={`${project.title} mobile screenshot`}
-                width={project.mobileImage.width}
-                height={project.mobileImage.height}
+                {...capped(project.mobileImage, 360)}
                 widths={[180, 360]}
                 sizes="(min-width: 96rem) 164px, (min-width: 48rem) 11vw, 25vw"
                 loading="lazy"

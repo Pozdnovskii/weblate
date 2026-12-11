@@ -25,8 +25,10 @@ const heroWords = {
 // request at all. <Picture> cannot do this: its sources take no `media`.
 const heroBg = await getImage({
   src: settings.heroBg.url,
-  width: 2000,
-  height: 1600,
+  // 1920, the largest srcset width, not the 2000px original: getImage encodes
+  // this size too, and only the srcset is ever used.
+  width: 1920,
+  height: 1536,
   widths: [640, 1280, 1920],
   sizes: "100vw",
   format: "avif",
