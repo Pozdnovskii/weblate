@@ -20,6 +20,9 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.4
         version: 3.7.4
+      '@napi-rs/image':
+        specifier: ^1.16.1
+        version: 1.16.1
       '@sanity/client':
         specifier: ^8.15.1
         version: 8.15.1

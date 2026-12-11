@@ -23,6 +23,7 @@
     "@anthropic-ai/sdk": "^1.8.0",
     "@astrojs/image-napi": "^0.1.0",
     "@astrojs/sitemap": "^3.7.4",
+    "@napi-rs/image": "^1.16.1",
     "@sanity/client": "^8.15.1",
     "@sanity/context": "^3.0.1",
     "@sanity/image-url": "^2.1.1",

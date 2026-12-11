@@ -18,6 +18,12 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Astro externalises only "sharp"; bundling napi's native .node binary fails.
+    // Pages prerender in Node, so the import resolves from node_modules (hence the
+    // direct dependency on @napi-rs/image).
+    environments: {
+      prerender: { build: { rolldownOptions: { external: ["@napi-rs/image"] } } },
+    },
     resolve: {
       alias: {
         "@styles": fileURLToPath(new URL("./src/styles", import.meta.url)),
