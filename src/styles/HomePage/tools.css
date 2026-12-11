@@ -15,7 +15,9 @@
     }
 
     figcaption {
-      @apply w-full mt-auto;
+      /* Same first-line indent as the closing statement card. */
+      --spacing-text-indent: min(2rem, 48px);
+      @apply w-full mt-auto indent-text-indent;
     }
 
     li:nth-child(3n-2) {
