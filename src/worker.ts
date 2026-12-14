@@ -1,6 +1,6 @@
 /**
  * The Worker: Astro answers /api/* (every page is a static asset), and a daily
- * cron scores the chat conversations for Insights (wrangler.jsonc `triggers`).
+ * cron scores the chat conversations for Insights (cloudflare.config.ts `triggers`).
  * The cron lives here only; idelsoft, in the same organization, has none.
  */
 import astro from "@astrojs/cloudflare/entrypoints/server";

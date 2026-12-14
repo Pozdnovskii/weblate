@@ -16,6 +16,6 @@
       "@lib/*": ["./src/lib/*"]
     }
   },
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [".astro/types.d.ts", ".cloudflare/types/index.d.ts", "**/*"],
   "exclude": ["node_modules", "dist", "studio"]
 }
