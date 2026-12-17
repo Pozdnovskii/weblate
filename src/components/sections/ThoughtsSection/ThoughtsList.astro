@@ -64,10 +64,7 @@ const posts = await getThoughtCards(locale, { excludeEnSlug: excludeId, limit })
     showViewAll && (
       <li data-element="view-all">
         <a href={getCleanRelativeLocaleUrl(locale, "thoughts")}>
-          <Heading>
-            <span>{t("thoughts.viewAll")}</span>
-            <span aria-hidden="true">→</span>
-          </Heading>
+          {t("thoughts.viewAll")} <span aria-hidden="true">→</span>
         </a>
       </li>
     )

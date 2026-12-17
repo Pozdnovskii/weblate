@@ -37,11 +37,7 @@
         @apply flex min-h-24 items-center justify-center rounded-sm border border-dashed border-neutral-500;
 
         & > a {
-          @apply hover:text-hover flex items-center justify-center transition-colors;
-
-          & > :is(h2, h3) {
-            @apply w-fit;
-          }
+          @apply hover:text-hover text-[clamp(1.25rem,1rem+1.25vw,1.5rem)] leading-tight transition-colors;
         }
       }
     }
